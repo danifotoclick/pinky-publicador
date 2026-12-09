@@ -7,7 +7,7 @@ Fila neste repositório:
 Sai o mais antigo cuja data já chegou; depois passa para publicados/ (o workflow faz commit).
 Chaves: segredo PINKY_CREDENCIAIS (JSON com page_id, page_token, ig_id). Nunca no código.
 
-Uso: python3 publicar.py [auto|reel|story|fila] [--simular] [--forcar]
+Uso: python3 publicar.py [auto|reel|story|fila|testar] [--simular] [--forcar]
 """
 import datetime
 import json
@@ -193,6 +193,12 @@ def auto(simular=False):
         story(simular)
 
 
+def testar():
+    pg = pedido("GET", "/%s" % C["page_id"], {"fields": "name", "access_token": C["page_token"]})
+    ig = pedido("GET", "/%s" % C["ig_id"], {"fields": "username", "access_token": C["page_token"]})
+    print("Teste OK: Página \"%s\", Instagram @%s" % (pg["name"], ig["username"]))
+
+
 def fila():
     print("REELS");   [print(d, os.path.basename(v), "OK" if legenda_de(v) else "SEM LEGENDA") for d, v in com_data(REELS)]
     print("STORIES"); [print(d, os.path.basename(v)) for d, v in com_data(STORIES)]
@@ -209,7 +215,7 @@ if __name__ == "__main__":
             sys.exit("Falta o segredo PINKY_CREDENCIAIS.")
         C = json.loads(bruto)
     try:
-        {"auto": lambda: auto(sim), "reel": lambda: reel(sim, forcar), "story": lambda: story(sim, forcar)}[cmd]()
+        {"testar": testar, "auto": lambda: auto(sim), "reel": lambda: reel(sim, forcar), "story": lambda: story(sim, forcar)}[cmd]()
     except Exception as e:
         log("ERRO em '%s': %s" % (cmd, e))
         sys.exit(1)

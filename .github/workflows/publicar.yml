@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       comando:
-        description: "auto, reel, story ou fila (acrescenta --simular para testar, --forcar para repetir hoje)"
+        description: "testar, auto, reel, story ou fila (acrescenta --simular para testar, --forcar para repetir hoje)"
         default: "fila"
 permissions:
   contents: write

@@ -3,8 +3,8 @@ on:
   schedule:
     # Hora de Portugal (inverno = UTC; no verão é UTC+1, por isso há tentativas a mais).
     # O publicador só publica 1 Reel (a partir das 12h30) e 1 story (a partir das 19h) por dia.
-    - cron: "40 11,12,13,15,17 * * *"
-    - cron: "10 18,19,20,21 * * *"
+    # O GitHub atrasa ou salta agendamentos; por isso tenta de 30 em 30 min (o script só publica 1 de cada por dia).
+    - cron: "5,35 11-23 * * *"
   workflow_dispatch:
     inputs:
       comando:
